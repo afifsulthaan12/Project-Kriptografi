@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CryptoClassic{% endblock %} · Kriptografi Klasik</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-logo">🔐</span>
+        <span><strong>CryptoClassic</strong><small>Kriptografi Klasik</small></span>
+      </a>
+      <nav>
+        <a class="nav-item {{ 'active' if active == 'home' }}" href="{{ url_for('home') }}"><i>⌂</i> Beranda</a>
+        <p class="nav-title">Algoritma</p>
+        {% for slug, a in algorithms.items() %}
+        <a class="nav-item {{ 'active' if active == slug }}" href="{{ url_for('cipher_page', slug=slug) }}">
+          <i>{{ a.icon }}</i> <span>{{ a.name }}<small>{{ a.short }}</small></span></a>
+        {% endfor %}
+      </nav>
+      <div class="sidebar-foot">Project Akhir · Kriptografi<br>Prodi Informatika</div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+        <div><h1>{% block heading %}{% endblock %}</h1><p>{% block subheading %}{% endblock %}</p></div>
+      </header>
+      <div class="content">{% block content %}{% endblock %}</div>
+    </main>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  {% block scripts %}{% endblock %}
+  <script>
+    const sb = document.getElementById('sidebar'), bd = document.getElementById('backdrop');
+    document.getElementById('menuBtn').onclick = () => { sb.classList.add('open'); bd.classList.add('show'); };
+    bd.onclick = () => { sb.classList.remove('open'); bd.classList.remove('show'); };
+  </script>
+</body>
+</html>

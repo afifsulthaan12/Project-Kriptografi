@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+{% block heading %}Aplikasi Kriptografi Klasik{% endblock %}
+{% block subheading %}Enkripsi dan dekripsi teks maupun file dengan enam algoritma klasik.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h2>Pilih algoritma, masukkan kunci, lalu proses.</h2>
+    <p>Seluruh algoritma diimplementasikan sendiri dengan Python (tanpa library kriptografi). Mendukung input teks,
+       unggah file, dan unduh hasil. Extended Vigenere memproses 256 nilai byte sehingga file biner pulih identik.</p>
+    <a class="btn primary" href="{{ url_for('cipher_page', slug='vigenere') }}">Mulai sekarang →</a>
+  </div>
+</section>
+<section class="grid">
+  {% for slug, a in algorithms.items() %}
+  <a class="card algo-card" href="{{ url_for('cipher_page', slug=slug) }}">
+    <div class="algo-icon">{{ a.icon }}</div>
+    <h3>{{ a.name }}</h3>
+    <span class="chip">{{ a.alphabet }}</span>
+    <p>{{ a.desc }}</p>
+    <code>{{ a.formula }}</code>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

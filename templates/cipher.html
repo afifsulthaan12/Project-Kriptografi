@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ algo.name }}{% endblock %}
+{% block heading %}{{ algo.name }}{% endblock %}
+{% block subheading %}{{ algo.desc }}{% endblock %}
+{% block content %}
+<div class="layout" id="cipherApp" data-slug="{{ slug }}" data-binary="{{ 'true' if algo.binary else 'false' }}"
+     data-example-text="{{ algo.example.text }}" data-example-key="{{ algo.example.key }}">
+  <section class="card form-card">
+    <div class="seg" role="radiogroup" aria-label="Mode proses">
+      <input type="radio" name="mode" id="mEnc" value="encrypt" checked><label for="mEnc">🔒 Encrypt</label>
+      <input type="radio" name="mode" id="mDec" value="decrypt"><label for="mDec">🔓 Decrypt</label>
+    </div>
+
+    <div class="field">
+      <label>Jenis input</label>
+      <div class="tabs">
+        <button type="button" class="tab active" data-src="text">⌨ Teks</button>
+        <button type="button" class="tab" data-src="file">📁 File</button>
+      </div>
+    </div>
+
+    <div class="field" id="textBox">
+      <label for="text" id="textLabel">Input teks (plainteks)</label>
+      <textarea id="text" rows="6" placeholder="Ketik atau tempel pesan di sini…"></textarea>
+      {% if algo.binary %}
+      <div class="inline" id="fmtRow" hidden>
+        <span>Format cipherteks:</span>
+        <label><input type="radio" name="fmt" value="hex" checked> Hex</label>
+        <label><input type="radio" name="fmt" value="base64"> Base64</label>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="field" id="fileBox" hidden>
+      <label for="file">Unggah file {{ '(teks maupun biner)' if algo.binary else '(hanya huruf A–Z yang diproses)' }}</label>
+      <label class="drop" id="drop" for="file">
+        <input type="file" id="file" hidden>
+        <span class="drop-icon">⬆</span>
+        <span id="dropText">Klik atau seret file ke sini</span>
+        <small>Maksimal 16 MB</small>
+      </label>
+    </div>
+
+    <div class="field">
+      <label for="key">{{ algo.key_label }}</label>
+      <input type="text" id="key" placeholder="{{ algo.key_placeholder }}" autocomplete="off" spellcheck="false">
+      <small class="hint">{{ algo.key_hint }}</small>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="runBtn">▶ Proses Enkripsi</button>
+      <button class="btn ghost" id="exampleBtn" type="button">Contoh</button>
+      <button class="btn danger" id="resetBtn" type="button">⟲ Reset</button>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card info">
+      <h3>Informasi Algoritma</h3>
+      <dl>
+        <dt>Algoritma</dt><dd>{{ algo.name }}</dd>
+        <dt>Alfabet</dt><dd>{{ algo.alphabet }}</dd>
+        <dt>Rumus</dt><dd><code>{{ algo.formula }}</code></dd>
+        <dt>Kunci</dt><dd>{{ algo.key_hint }}</dd>
+      </dl>
+    </section>
+  </aside>
+
+  <section class="card result" id="resultCard" hidden>
+    <div class="result-head">
+      <h3 id="resultTitle">Hasil Proses</h3>
+      <span class="badge ok">Berhasil</span>
+    </div>
+    <div class="meta" id="meta"></div>
+    <ul class="notes" id="notes"></ul>
+    <label class="out-label" id="outLabel">Hasil</label>
+    <pre class="output" id="output"></pre>
+    <div class="extra" id="extraOut" hidden>
+      <details><summary>Representasi Base64</summary><pre class="output small" id="outB64"></pre></details>
+    </div>
+    <div class="actions">
+      <button class="btn" id="copyBtn" type="button">⧉ Salin</button>
+      <a class="btn primary" id="downloadBtn" href="#">⬇ Unduh hasil</a>
+    </div>
+    <details class="steps" id="detailsBox" open><summary>Rincian kunci & proses</summary><dl id="details"></dl></details>
+  </section>
+
+  <section class="card history" id="historyCard">
+    <div class="result-head"><h3>Riwayat Proses</h3><button class="btn ghost sm" id="clearHistory" type="button">Hapus riwayat</button></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>No</th><th>Algoritma</th><th>Mode</th><th>Kunci</th><th>Input</th><th>Output</th><th>Waktu</th></tr></thead>
+      <tbody id="historyBody"></tbody></table>
+    </div>
+    <p class="empty" id="historyEmpty">Belum ada riwayat proses.</p>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/app.js') }}"></script>{% endblock %}

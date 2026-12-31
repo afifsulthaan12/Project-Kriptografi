@@ -1,0 +1,58 @@
+"""Metadata algoritma: dipakai untuk navigasi, panel informasi, dan petunjuk kunci di antarmuka."""
+
+ALGORITHMS = {
+    "vigenere": {
+        "name": "Vigenere Cipher", "short": "Standar", "icon": "V", "alphabet": "26 huruf (A–Z)",
+        "binary": False,
+        "desc": "Cipher substitusi polialfabetik: setiap huruf digeser sejauh huruf kunci yang diulang secara siklik.",
+        "formula": "C = (P + K) mod 26    |    P = (C − K) mod 26",
+        "key_label": "Kunci (kata/huruf)", "key_placeholder": "contoh: LEMON",
+        "key_hint": "Panjang bebas, hanya huruf A–Z yang dipakai (angka/spasi diabaikan).",
+        "example": {"text": "ATTACK AT DAWN", "key": "LEMON"},
+    },
+    "autokey": {
+        "name": "Auto-Key Vigenere", "short": "Varian Vigenere", "icon": "A", "alphabet": "26 huruf (A–Z)",
+        "binary": False,
+        "desc": "Varian Vigenere: kunci awal disambung dengan plainteks sendiri sehingga aliran kunci tidak berulang.",
+        "formula": "K = kunci ‖ plainteks    |    C = (P + K) mod 26",
+        "key_label": "Kunci awal (kata/huruf)", "key_placeholder": "contoh: QUEENLY",
+        "key_hint": "Panjang bebas, hanya huruf A–Z. Sisa aliran kunci diambil dari plainteks.",
+        "example": {"text": "ATTACK AT DAWN", "key": "QUEENLY"},
+    },
+    "extended": {
+        "name": "Extended Vigenere", "short": "256 karakter", "icon": "E", "alphabet": "256 byte (ASCII/biner)",
+        "binary": True,
+        "desc": "Vigenere pada ruang 256 nilai byte sehingga dapat mengenkripsi teks apa pun maupun file biner.",
+        "formula": "C = (P + K) mod 256    |    P = (C − K) mod 256",
+        "key_label": "Kunci (karakter bebas)", "key_placeholder": "contoh: Kripto#2026",
+        "key_hint": "Panjang bebas, semua karakter diperbolehkan (dikodekan UTF-8 menjadi byte).",
+        "example": {"text": "Project akhir MK Kriptografi 2026!", "key": "Kripto#2026"},
+    },
+    "playfair": {
+        "name": "Playfair Cipher", "short": "Digraph 5×5", "icon": "P", "alphabet": "25 huruf (I=J)",
+        "binary": False,
+        "desc": "Cipher digraf: pesan dibagi menjadi pasangan huruf lalu disubstitusi dengan matriks kunci 5×5.",
+        "formula": "Baris sama → geser kanan | Kolom sama → geser bawah | Selain itu → persegi panjang",
+        "key_label": "Kunci (kata/huruf)", "key_placeholder": "contoh: PLAYFAIR EXAMPLE",
+        "key_hint": "Panjang bebas, hanya huruf A–Z. J digabung ke I. Padding 'X' ditambahkan otomatis.",
+        "example": {"text": "Hide the gold in the tree stump", "key": "PLAYFAIR EXAMPLE"},
+    },
+    "affine": {
+        "name": "Affine Cipher", "short": "C = aP + b", "icon": "α", "alphabet": "26 huruf (A–Z)",
+        "binary": False,
+        "desc": "Cipher substitusi monoalfabetik dengan fungsi linear modulo 26; a harus relatif prima dengan 26.",
+        "formula": "C = (a·P + b) mod 26    |    P = a⁻¹(C − b) mod 26",
+        "key_label": "Kunci a,b", "key_placeholder": "contoh: 5,8",
+        "key_hint": "Dua bilangan bulat dipisah koma/spasi. a ∈ {1,3,5,7,9,11,15,17,19,21,23,25}.",
+        "example": {"text": "Affine cipher", "key": "5,8"},
+    },
+    "hill": {
+        "name": "Hill Cipher", "short": "Matriks n×n", "icon": "H", "alphabet": "26 huruf (A–Z)",
+        "binary": False,
+        "desc": "Cipher blok berbasis aljabar linear: blok n huruf dikalikan matriks kunci n×n modulo 26.",
+        "formula": "C = K·P mod 26    |    P = K⁻¹·C mod 26",
+        "key_label": "Matriks kunci (n² elemen)", "key_placeholder": "contoh: 3 3 2 5  atau  GYBNQKURP",
+        "key_hint": "n² angka atau n² huruf (diisi per baris), 2 ≤ n ≤ 6. det(K) harus relatif prima dengan 26.",
+        "example": {"text": "HELP", "key": "3 3 2 5"},
+    },
+}
